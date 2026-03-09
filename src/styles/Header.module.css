@@ -1,0 +1,273 @@
+.header {
+    background: var(--header-bg);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    width: 100%;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+}
+
+/* Logo */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+/* Nav links */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.link {
+    font-size: 15px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--white);
+    transition: var(--transition);
+    opacity: 0.85;
+}
+
+.link:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.active {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+    opacity: 1;
+}
+
+/* Cart button (desktop) */
+.cartBtnDesktop {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.cartBtnDesktop:hover {
+    background: #0b5ed7;
+}
+
+/* Right section (desktop cart + hamburger) */
+.rightSection {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Cart inside mobile menu */
+.cartBtn {
+    display: none;
+}
+
+/* Close button inside drawer */
+.closeBtn {
+    display: none;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* Overlay */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--z-overlay);
+}
+
+.cartBadge {
+    background: var(--accent-color);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 50px;
+    margin-left: 4px;
+}
+
+/* ============================= */
+/* Tablet — max 768px            */
+/* ============================= */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: block;
+    }
+
+    .cartBtnDesktop {
+        display: none;
+    }
+
+    .cartBtn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        background: var(--primary-color);
+        color: var(--white);
+        padding: 10px 20px;
+        border-radius: 8px;
+        margin: 10px 20px 0;
+        transition: var(--transition);
+    }
+
+    .closeBtn {
+        display: block;
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 22px;
+        color: var(--white);
+        cursor: pointer;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100dvh;
+        width: 260px;
+        background: var(--secondary-color);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 70px 0 30px;
+        gap: 4px;
+        z-index: var(--z-drawer);
+        transition: var(--transition);
+        overflow-y: auto;
+    }
+
+    .menu.show {
+        right: 0;
+    }
+
+    .overlay {
+        display: block;
+    }
+
+    .link {
+        width: calc(100% - 40px);
+        margin: 0 20px;
+        font-size: 16px;
+        padding: 10px 14px;
+    }
+
+    .container {
+        padding: 16px 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
+
+/* ============================= */
+/* Mobile — max 480px            */
+/* ============================= */
+@media (max-width: 480px) {
+
+    .container {
+        padding: 14px 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu {
+        width: 240px;
+    }
+}
+
+/* ============================= */
+/* Small Mobile — max 320px      */
+/* ============================= */
+@media (max-width: 320px) {
+
+    .container {
+        padding: 12px 14px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .menu {
+        width: 100%;
+    }
+}
+
+/* ============================= */
+/* Large Screens — min 1600px    */
+/* ============================= */
+@media (min-width: 1600px) {
+
+    .container {
+        max-width: 1400px;
+        padding: 20px 32px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .link {
+        font-size: 16px;
+    }
+}
+
+/* ============================= */
+/* Extra Large — min 2000px      */
+/* ============================= */
+@media (min-width: 2000px) {
+
+    .container {
+        max-width: 1600px;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    .link {
+        font-size: 17px;
+    }
+}

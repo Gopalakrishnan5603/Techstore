@@ -1,0 +1,165 @@
+.footer {
+    background: var(--secondary-color);
+    color: var(--white);
+    margin-top: auto;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding: 60px 24px 40px;
+}
+
+/* Brand */
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.tagline {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+    max-width: 260px;
+}
+
+/* Links columns */
+.links h4,
+.contact h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--white);
+}
+
+.links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.links ul li a {
+    font-size: 14px;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.links ul li a:hover {
+    color: var(--primary-color);
+    padding-left: 4px;
+}
+
+/* Contact */
+.contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.contact p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* Bottom bar */
+.bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    padding: 18px 24px;
+}
+
+.bottom p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* ============================= */
+/* Tablet — max 768px            */
+/* ============================= */
+@media (max-width: 768px) {
+
+    .container {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        padding: 40px 20px 32px;
+    }
+
+    .brand {
+        grid-column: 1 / -1;
+    }
+
+    .tagline {
+        max-width: 100%;
+    }
+}
+
+/* ============================= */
+/* Mobile — max 480px            */
+/* ============================= */
+@media (max-width: 480px) {
+
+    .container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 36px 16px 28px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+}
+
+/* ============================= */
+/* Small Mobile — max 320px      */
+/* ============================= */
+@media (max-width: 320px) {
+
+    .container {
+        padding: 28px 14px 24px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+}
+
+/* ============================= */
+/* Large Screens — min 1600px    */
+/* ============================= */
+@media (min-width: 1600px) {
+
+    .container {
+        max-width: 1400px;
+        padding: 70px 32px 50px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+}
+
+/* ============================= */
+/* Extra Large — min 2000px      */
+/* ============================= */
+@media (min-width: 2000px) {
+
+    .container {
+        max-width: 1600px;
+    }
+}
