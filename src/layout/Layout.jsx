@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
-import Header from "../layout/Header";
-import Footer from "../layout/Footer";
+import Header from "./Header";
+import Footer from "./Footer";
+import ScrollToTop from "../components/ScrollToTop";
 
 function Layout() {
     return (
@@ -10,6 +11,7 @@ function Layout() {
                 <Outlet />
             </main>
             <Footer />
+            <ScrollToTop />
         </>
     );
 }

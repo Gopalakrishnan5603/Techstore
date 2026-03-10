@@ -1,0 +1,567 @@
+/* ============================================
+   Contact Page — Contact.module.css
+   Uses only :root CSS variables
+============================================ */
+
+.page {
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Page Header ──────────────────────────── */
+
+.pageHeader {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 48px 0;
+    margin-bottom: 0;
+}
+
+.pageTitle {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.pageSub {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Buttons ──────────────────────────────── */
+
+.btnPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-color);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btnPrimary:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* ── Info Cards ───────────────────────────── */
+
+.infoSection {
+    background: var(--primary-color);
+    padding: 40px 0;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.infoCard {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 24px 20px;
+    transition: var(--transition);
+}
+
+.infoCard:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.infoIcon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.infoTitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+}
+
+.infoValue {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2px;
+}
+
+.infoSub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Form + Map Section ───────────────────── */
+
+.formSection {
+    padding: 80px 0;
+    background: var(--bg-color);
+}
+
+.formMapGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.formTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.formSub {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+/* ── Form ─────────────────────────────────── */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.fieldGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.label span {
+    color: var(--accent-color);
+}
+
+.input,
+.textarea {
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-color);
+    background: var(--white);
+    outline: none;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.inputError {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1) !important;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.errorMsg {
+    font-size: 12px;
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* Success Box */
+.successBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 60px 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.successIcon {
+    font-size: 52px;
+}
+
+.successBox h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.successBox p {
+    font-size: 15px;
+    color: var(--text-light);
+    max-width: 320px;
+}
+
+/* ── Map ──────────────────────────────────── */
+
+.mapWrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.mapFrame {
+    width: 100%;
+    height: 300px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+/* Hours Box */
+.hoursBox {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px 24px;
+}
+
+.hoursTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 14px;
+}
+
+.hoursList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hoursRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-color);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hoursRow:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.closed {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* ── FAQ ──────────────────────────────────── */
+
+.faqSection {
+    padding: 80px 0;
+    background: var(--card-bg);
+}
+
+.sectionHead {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.sectionTitle {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.sectionSub {
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.faqList {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faqItem {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faqOpen {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 16px rgba(13, 110, 253, 0.1);
+}
+
+.faqQuestion {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: left;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.faqQuestion:hover {
+    color: var(--primary-color);
+}
+
+.faqIcon {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--primary-color);
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.faqAnswer {
+    padding: 0 22px 18px;
+    animation: fadeIn 0.2s ease;
+}
+
+.faqAnswer p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============================================
+   RESPONSIVE — 320px to 2000px
+============================================= */
+
+/* ── Extra Large — 2000px ── */
+@media (min-width: 2000px) {
+    .container {
+        max-width: 1600px;
+    }
+
+    .pageTitle {
+        font-size: 44px;
+    }
+
+    .sectionTitle {
+        font-size: 40px;
+    }
+}
+
+/* ── Large — 1600px ── */
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1400px;
+    }
+}
+
+/* ── Tablet — max 1024px ── */
+@media (max-width: 1024px) {
+    .formMapGrid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .pageTitle {
+        font-size: 30px;
+    }
+
+    .sectionTitle {
+        font-size: 26px;
+    }
+}
+
+/* ── Tablet — max 768px ── */
+@media (max-width: 768px) {
+    .pageHeader {
+        padding: 36px 0;
+    }
+
+    .pageTitle {
+        font-size: 26px;
+    }
+
+    .infoGrid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+
+    .formSection {
+        padding: 56px 0;
+    }
+
+    .faqSection {
+        padding: 56px 0;
+    }
+
+    .sectionTitle {
+        font-size: 24px;
+    }
+}
+
+/* ── Mobile — max 480px ── */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .pageHeader {
+        padding: 28px 0;
+    }
+
+    .pageTitle {
+        font-size: 24px;
+    }
+
+    .pageSub {
+        font-size: 14px;
+    }
+
+    .infoCard {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px 16px;
+    }
+
+    .formSection {
+        padding: 40px 0;
+    }
+
+    .faqSection {
+        padding: 40px 0;
+    }
+
+    .formTitle {
+        font-size: 20px;
+    }
+
+    .sectionTitle {
+        font-size: 20px;
+    }
+
+    .sectionSub {
+        font-size: 14px;
+    }
+
+    .mapFrame {
+        height: 240px;
+    }
+
+    .faqQuestion {
+        font-size: 14px;
+        padding: 16px 18px;
+    }
+
+    .faqAnswer {
+        padding: 0 18px 16px;
+    }
+
+    .btnPrimary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ── Small Mobile — max 320px ── */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .pageTitle {
+        font-size: 20px;
+    }
+
+    .formTitle {
+        font-size: 18px;
+    }
+
+    .sectionTitle {
+        font-size: 18px;
+    }
+
+    .infoIcon {
+        font-size: 26px;
+    }
+
+    .infoValue {
+        font-size: 13px;
+    }
+
+    .mapFrame {
+        height: 200px;
+    }
+
+    .faqQuestion {
+        font-size: 13px;
+        padding: 14px 16px;
+    }
+}

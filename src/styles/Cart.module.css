@@ -1,0 +1,748 @@
+/* ============================================
+   Cart Page — Cart.module.css
+   Uses only :root CSS variables
+============================================ */
+
+.page {
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Page Header ──────────────────────────── */
+
+.pageHeader {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 48px 0;
+    margin-bottom: 40px;
+}
+
+.pageTitle {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.pageSub {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Layout ───────────────────────────────── */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+    align-items: start;
+}
+
+/* ── Buttons ──────────────────────────────── */
+
+.btnPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-color);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btnPrimary:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+.btnOutline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btnOutline:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.clearBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--accent-color);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.clearBtn:hover {
+    background: rgba(255, 107, 107, 0.08);
+    border-color: var(--accent-color);
+}
+
+/* ── Items Section ────────────────────────── */
+
+.itemsSection {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Table Head */
+.tableHead {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 40px;
+    gap: 16px;
+    padding: 12px 20px;
+    background: var(--card-bg);
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Items List */
+.itemsList {
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+}
+
+/* Cart Item Row */
+.cartItem {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 40px;
+    gap: 16px;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.cartItem:last-child {
+    border-bottom: none;
+}
+
+.cartItem:hover {
+    background: var(--card-bg);
+}
+
+/* Product column */
+.itemProduct {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.itemImageWrap {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--card-bg);
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+}
+
+.itemImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.itemDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.itemCategory {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.itemName {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+.itemBadge {
+    display: inline-block;
+    background: rgba(255, 107, 107, 0.12);
+    color: var(--accent-color);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: fit-content;
+}
+
+/* Price column */
+.itemPrice {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* Quantity column */
+.qtyControls {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.qtyBtn {
+    width: 32px;
+    height: 34px;
+    background: var(--card-bg);
+    border: none;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+}
+
+.qtyBtn:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.qtyValue {
+    width: 36px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Subtotal column */
+.itemSubtotal {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* Remove button */
+.removeBtn {
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+}
+
+.removeBtn:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--white);
+}
+
+/* Cart actions */
+.cartActions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ── Order Summary ────────────────────────── */
+
+.summary {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 28px;
+    position: sticky;
+    top: 90px;
+}
+
+.summaryTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 24px;
+}
+
+/* Promo */
+.promoSection {
+    margin-bottom: 20px;
+}
+
+.promoLabel {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.promoRow {
+    display: flex;
+    gap: 8px;
+}
+
+.promoInput {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text-color);
+    background: var(--white);
+    outline: none;
+    transition: var(--transition);
+}
+
+.promoInput:focus {
+    border-color: var(--primary-color);
+}
+
+.promoInput:disabled {
+    background: var(--card-bg);
+    color: var(--text-light);
+}
+
+.applyBtn {
+    padding: 10px 16px;
+    background: var(--secondary-color);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.applyBtn:hover {
+    background: var(--primary-color);
+}
+
+.removePromoBtn {
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--accent-color);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 107, 107, 0.4);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.removePromoBtn:hover {
+    background: rgba(255, 107, 107, 0.08);
+}
+
+.promoError {
+    font-size: 12px;
+    color: var(--accent-color);
+    margin-top: 6px;
+}
+
+.promoSuccess {
+    font-size: 12px;
+    color: #198754;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 20px 0;
+}
+
+/* Breakdown */
+.breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.breakdownRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.discountRow {
+    color: #198754;
+    font-weight: 500;
+}
+
+.freeTag {
+    background: rgba(25, 135, 84, 0.12);
+    color: #198754;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 50px;
+}
+
+/* Total */
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.totalAmount {
+    font-size: 22px;
+    color: var(--primary-color);
+}
+
+.freeShippingNote {
+    font-size: 13px;
+    color: #198754;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+.shippingNote {
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* Checkout */
+.checkoutBtn {
+    width: 100%;
+    background: var(--primary-color);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+    margin-top: 20px;
+}
+
+.checkoutBtn:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* Payments */
+.payments {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.payments span {
+    font-size: 12px;
+    color: var(--text-light);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.payIcons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.payIcons span {
+    font-size: 12px;
+    color: var(--text-light);
+    background: var(--card-bg);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+/* ── Empty State ──────────────────────────── */
+
+.emptyPage {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+}
+
+.emptyBox {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.emptyIcon {
+    font-size: 72px;
+}
+
+.emptyBox h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.emptyBox p {
+    font-size: 15px;
+    color: var(--text-light);
+}
+
+/* =============================================
+   RESPONSIVE — 320px to 2000px
+============================================= */
+
+/* ── Extra Large — 2000px ── */
+@media (min-width: 2000px) {
+    .container {
+        max-width: 1600px;
+    }
+
+    .pageTitle {
+        font-size: 44px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr 400px;
+    }
+}
+
+/* ── Large — 1600px ── */
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1400px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr 380px;
+    }
+}
+
+/* ── Tablet — max 1024px ── */
+@media (max-width: 1024px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        position: static;
+    }
+
+    .pageTitle {
+        font-size: 30px;
+    }
+}
+
+/* ── Tablet — max 768px ── */
+@media (max-width: 768px) {
+    .pageHeader {
+        padding: 36px 0;
+    }
+
+    .pageTitle {
+        font-size: 26px;
+    }
+
+    .tableHead {
+        display: none;
+    }
+
+    .cartItem {
+        grid-template-columns: 1fr 40px;
+        grid-template-rows: auto auto auto;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .itemProduct {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .removeBtn {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+    }
+
+    .itemPrice {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 13px;
+        color: var(--text-light);
+    }
+
+    .itemPrice::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+    }
+
+    .itemQty {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .itemSubtotal {
+        grid-column: 2;
+        grid-row: 3;
+        text-align: right;
+        align-self: center;
+    }
+}
+
+/* ── Mobile — max 480px ── */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .pageTitle {
+        font-size: 22px;
+    }
+
+    .pageHeader {
+        padding: 28px 0;
+    }
+
+    .itemImageWrap {
+        width: 64px;
+        height: 64px;
+    }
+
+    .itemName {
+        font-size: 13px;
+    }
+
+    .summary {
+        padding: 20px;
+    }
+
+    .summaryTitle {
+        font-size: 18px;
+    }
+
+    .cartActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btnOutline,
+    .clearBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ── Small Mobile — max 320px ── */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .pageTitle {
+        font-size: 20px;
+    }
+
+    .itemImageWrap {
+        width: 54px;
+        height: 54px;
+    }
+
+    .qtyBtn {
+        width: 28px;
+        height: 30px;
+    }
+
+    .qtyValue {
+        width: 30px;
+        height: 30px;
+    }
+
+    .summary {
+        padding: 16px;
+    }
+
+    .checkoutBtn {
+        font-size: 14px;
+        padding: 12px;
+    }
+}

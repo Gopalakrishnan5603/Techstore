@@ -1,0 +1,384 @@
+/* ============================================
+   Simple Pages — SimplePage.module.css
+   Shared styles for FAQ, Shipping, Returns,
+   Privacy Policy pages
+   Uses only :root CSS variables
+============================================ */
+
+.page {
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── Page Header ──────────────────────────── */
+
+.pageHeader {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 48px 0;
+    margin-bottom: 56px;
+}
+
+.pageTitle {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.pageSub {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Content wrapper ──────────────────────── */
+
+.content {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+/* ── Info Cards (Shipping / Returns) ─────── */
+
+.infoCards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.infoCard {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.infoCard:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.1);
+    transform: translateY(-3px);
+}
+
+.infoIcon {
+    font-size: 36px;
+    margin-bottom: 4px;
+}
+
+.infoCard h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.infoCard p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.infoCard strong {
+    font-size: 16px;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* ── Text Sections ────────────────────────── */
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.section p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* ── Steps (Returns) ──────────────────────── */
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: var(--transition);
+}
+
+.step:hover {
+    border-color: var(--primary-color);
+}
+
+.stepNum {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-color);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.step p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* ── Note Box ─────────────────────────────── */
+
+.noteBox {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(13, 110, 253, 0.06);
+    border: 1px solid rgba(13, 110, 253, 0.2);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.noteBox span {
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.noteBox p {
+    font-size: 14px;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ── FAQ ──────────────────────────────────── */
+
+.faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.faqItem {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faqOpen {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 16px rgba(13, 110, 253, 0.1);
+}
+
+.faqQ {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: left;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.faqQ:hover {
+    color: var(--primary-color);
+}
+
+.faqIcon {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--primary-color);
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.faqA {
+    padding: 0 22px 18px;
+    animation: fadeIn 0.2s ease;
+}
+
+.faqA p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.75;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============================================
+   RESPONSIVE — 320px to 2000px
+============================================= */
+
+@media (min-width: 2000px) {
+    .container {
+        max-width: 1600px;
+    }
+
+    .content {
+        max-width: 960px;
+    }
+
+    .pageTitle {
+        font-size: 44px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1400px;
+    }
+
+    .content {
+        max-width: 880px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pageHeader {
+        padding: 36px 0;
+        margin-bottom: 40px;
+    }
+
+    .pageTitle {
+        font-size: 28px;
+    }
+
+    .infoCards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .section h2 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .pageTitle {
+        font-size: 24px;
+    }
+
+    .pageSub {
+        font-size: 14px;
+    }
+
+    .pageHeader {
+        padding: 28px 0;
+        margin-bottom: 32px;
+    }
+
+    .section h2 {
+        font-size: 17px;
+    }
+
+    .section p {
+        font-size: 14px;
+    }
+
+    .faqQ {
+        font-size: 14px;
+        padding: 15px 16px;
+    }
+
+    .faqA {
+        padding: 0 16px 14px;
+    }
+
+    .step {
+        padding: 14px 16px;
+    }
+
+    .noteBox {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .pageTitle {
+        font-size: 20px;
+    }
+
+    .infoCard {
+        padding: 20px 14px;
+    }
+
+    .stepNum {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+}

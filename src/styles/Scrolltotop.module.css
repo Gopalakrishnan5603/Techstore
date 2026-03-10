@@ -1,0 +1,50 @@
+/* ============================================
+   Scroll To Top — ScrollToTop.module.css
+============================================ */
+
+.btn {
+    position: fixed;
+    bottom: 80px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(13, 110, 253, 0.35);
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.btn:hover {
+    background: #0b5ed7;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.45);
+}
+
+@media (max-width: 480px) {
+    .btn {
+        bottom: 70px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}

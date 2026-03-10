@@ -1,0 +1,116 @@
+/* ============================================
+   Skeleton Card — SkeletonCard.module.css
+============================================ */
+
+@keyframes shimmer {
+    0% {
+        background-position: -600px 0;
+    }
+
+    100% {
+        background-position: 600px 0;
+    }
+}
+
+.shimmer {
+    background: linear-gradient(90deg,
+            var(--card-bg) 25%,
+            #e8e8e8 50%,
+            var(--card-bg) 75%);
+    background-size: 600px 100%;
+    animation: shimmer 1.6s infinite linear;
+    border-radius: 6px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(90deg,
+            var(--card-bg) 25%,
+            #e8e8e8 50%,
+            var(--card-bg) 75%);
+    background-size: 600px 100%;
+    animation: shimmer 1.6s infinite linear;
+}
+
+.info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.line {
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg,
+            var(--card-bg) 25%,
+            #e8e8e8 50%,
+            var(--card-bg) 75%);
+    background-size: 600px 100%;
+    animation: shimmer 1.6s infinite linear;
+}
+
+.short {
+    width: 40%;
+}
+
+.medium {
+    width: 60%;
+}
+
+.long {
+    width: 90%;
+}
+
+.btn {
+    height: 40px;
+    border-radius: 10px;
+    margin-top: 6px;
+    background: linear-gradient(90deg,
+            var(--card-bg) 25%,
+            #e8e8e8 50%,
+            var(--card-bg) 75%);
+    background-size: 600px 100%;
+    animation: shimmer 1.6s infinite linear;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 320px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}

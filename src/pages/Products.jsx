@@ -1,8 +1,10 @@
-import { useState, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useState, useMemo, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { products, categories } from "../data/products";
 import { useCart } from "../context/CartContext";
 import styles from "../styles/Products.module.css";
+import { useToast } from "../context/ToastContext";
+import { SkeletonGrid } from "../components/SkeletonCard";
 
 const SORT_OPTIONS = [
     { value: "default", label: "Default" },
@@ -15,6 +17,8 @@ const SORT_OPTIONS = [
 function Products() {
     const [searchParams, setSearchParams] = useSearchParams();
     const initialCategory = searchParams.get("category") || "all";
+    const navigate = useNavigate();
+    const { addToast } = useToast();
 
     const [search, setSearch] = useState("");
     const [activeCategory, setActiveCategory] = useState(initialCategory);
@@ -22,13 +26,22 @@ function Products() {
     const [addedIds, setAddedIds] = useState([]);
 
     const { addToCart } = useCart();
+    const [loading, setLoading] = useState(true);
+    useEffect(() => {
+        const t = setTimeout(() => setLoading(false), 800);
+        return () => clearTimeout(t);
+    }, []);
+
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }, []);
 
     const handleAddToCart = (product) => {
         addToCart(product);
-        setAddedIds((prev) => [...prev, product.id]);
-        setTimeout(() => {
-            setAddedIds((prev) => prev.filter((id) => id !== product.id));
-        }, 1500);
+        addToast({ message: `"${product.name}" added to cart!`, type: "success" });
     };
 
     const handleCategoryChange = (slug) => {
@@ -171,56 +184,57 @@ function Products() {
 
                 {/* ── Products Grid ─────────────────────── */}
                 {filteredProducts.length > 0 ? (
-                    <div className={styles.grid}>
-                        {filteredProducts.map((product) => (
-                            <div key={product.id} className={styles.card}>
-                                {product.badge && (
-                                    <span className={styles.badge}>{product.badge}</span>
-                                )}
-                                <div className={styles.imageWrap}>
-                                    <img
-                                        src={product.image}
-                                        alt={product.name}
-                                        className={styles.image}
-                                    />
-                                </div>
-                                <div className={styles.info}>
-                                    <span className={styles.category}>
-                                        {product.category.replace("-", " ")}
-                                    </span>
-                                    <h3 className={styles.name}>{product.name}</h3>
-                                    <p className={styles.description}>{product.description}</p>
-                                    <div className={styles.rating}>
-                                        {renderStars(product.rating)}
-                                        <span className={styles.reviewCount}>
-                                            ({product.reviews})
-                                        </span>
+                    loading ? <SkeletonGrid count={8} /> :
+                        <div className={styles.grid}>
+                            {filteredProducts.map((product) => (
+                                <div key={product.id} className={styles.card}>
+                                    {product.badge && (
+                                        <span className={styles.badge}>{product.badge}</span>
+                                    )}
+                                    <div className={styles.imageWrap} onClick={() => navigate(`/products/${product.id}`)}>
+                                        <img
+                                            src={product.image}
+                                            alt={product.name}
+                                            className={styles.image}
+                                        />
                                     </div>
-                                    <div className={styles.pricing}>
-                                        <span className={styles.price}>
-                                            ${product.price.toLocaleString()}
+                                    <div className={styles.info}>
+                                        <span className={styles.category}>
+                                            {product.category.replace("-", " ")}
                                         </span>
-                                        {product.originalPrice && (
-                                            <span className={styles.originalPrice}>
-                                                ${product.originalPrice.toLocaleString()}
+                                        <h3 className={styles.name}>{product.name}</h3>
+                                        <p className={styles.description}>{product.description}</p>
+                                        <div className={styles.rating}>
+                                            {renderStars(product.rating)}
+                                            <span className={styles.reviewCount}>
+                                                ({product.reviews})
                                             </span>
-                                        )}
-                                        {product.originalPrice && (
-                                            <span className={styles.discount}>
-                                                -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
+                                        </div>
+                                        <div className={styles.pricing}>
+                                            <span className={styles.price}>
+                                                ${product.price.toLocaleString()}
                                             </span>
-                                        )}
+                                            {product.originalPrice && (
+                                                <span className={styles.originalPrice}>
+                                                    ${product.originalPrice.toLocaleString()}
+                                                </span>
+                                            )}
+                                            {product.originalPrice && (
+                                                <span className={styles.discount}>
+                                                    -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
+                                                </span>
+                                            )}
+                                        </div>
+                                        <button
+                                            className={`${styles.addToCart} ${addedIds.includes(product.id) ? styles.added : ""}`}
+                                            onClick={() => handleAddToCart(product)}
+                                        >
+                                            {addedIds.includes(product.id) ? "✓ Added!" : "Add to Cart"}
+                                        </button>
                                     </div>
-                                    <button
-                                        className={`${styles.addToCart} ${addedIds.includes(product.id) ? styles.added : ""}`}
-                                        onClick={() => handleAddToCart(product)}
-                                    >
-                                        {addedIds.includes(product.id) ? "✓ Added!" : "Add to Cart"}
-                                    </button>
                                 </div>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
                 ) : (
                     <div className={styles.empty}>
                         <span className={styles.emptyIcon}>🔍</span>

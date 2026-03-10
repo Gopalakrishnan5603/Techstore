@@ -1,15 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { categories, featuredProducts } from "../data/products";
 import styles from "../styles/Home.module.css";
+import { useToast } from "../context/ToastContext";
+import { useCart } from "../context/CartContext";
+
 
 function Home() {
     const navigate = useNavigate();
-    const [cart, setCart] = useState([]);
+    const { addToCart } = useCart();
+    const { addToast } = useToast();
+
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }, []);
 
     const handleAddToCart = (product) => {
-        setCart((prev) => [...prev, product]);
-        alert(`"${product.name}" added to cart!`);
+        addToCart(product);
+        addToast({ message: `"${product.name}" added to cart!`, type: "success" });
     };
 
     const renderStars = (rating) => {

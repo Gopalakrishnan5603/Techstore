@@ -36,8 +36,8 @@ function Footer() {
                 <div className={styles.contact}>
                     <h4>Contact Us</h4>
                     <p>📧 support@techstore.com</p>
-                    <p>📞 +1 (800) 123-4567</p>
-                    <p>📍 123 Tech Street, NY 10001</p>
+                    <p>📞 +91 7094607084</p>
+                    <p>📍 Forest Road, Theni - 625531</p>
                 </div>
 
             </div>

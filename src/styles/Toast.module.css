@@ -1,0 +1,110 @@
+/* ============================================
+   Toast Notifications — Toast.module.css
+============================================ */
+
+.toastContainer {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    min-width: 280px;
+    max-width: 360px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    pointer-events: all;
+    animation: slideIn 0.3s ease;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.success {
+    border-left: 4px solid #198754;
+}
+
+.error {
+    border-left: 4px solid var(--accent-color);
+}
+
+.info {
+    border-left: 4px solid var(--primary-color);
+}
+
+.warning {
+    border-left: 4px solid #f4b942;
+}
+
+.toastIcon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.toastMessage {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+.toastClose {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: var(--transition);
+    flex-shrink: 0;
+    font-family: inherit;
+}
+
+.toastClose:hover {
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .toastContainer {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+    }
+
+    .toast {
+        min-width: unset;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 320px) {
+    .toastContainer {
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+    }
+}
